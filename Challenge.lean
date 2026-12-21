@@ -45,17 +45,20 @@ Without any `unichain`, `irreducible`, or `aperiodic` assumption on `f`:
    proving that Cover & Hellman's two-coin exponent advantage completely vanishes without
    randomization;
 3. `robbins_two_state_dichotomy`: for `S = 2`, the exact minimum asymptotic regret over all
-   deterministic bandits is `(1 - p) / (2 - p - q)` (attained by Robbins's 1956 irreducible
-   Win-Stay Lose-Shift rule), matching `R_TAB_rand 2 p q` if and only if `1 ≤ p + q`;
+   deterministic bandits is `(1 - p) / (2 - p - q)`, with existence of an irreducible 2-state
+   achiever (witnessed in the proof by Robbins's 1956 Win-Stay Lose-Shift rule), matching
+   `R_TAB_rand 2 p q` if and only if `1 ≤ p + q`;
 4. `universal_strict_randomization_gap`: for every `S ≥ 1` and every deterministic `S`-state
    bandit across all `0 < q < p < 1` (including `p + q = 1` and arbitrary multi-recurrent graphs),
    `R_inf ≥ (c_TAB(p, q) / S²) exp(-(E_TAB_rand(p, q) - eta_TAB(p, q)) S)`;
-5. `outer_triangles_exact_capacity`: explicit `2N`-state deterministic bandits (an irreducible
-   Tsetlin machine for `1/2 < q < p < 1` and a two-absorber Double Tsetlin Trap for
-   `0 < q < p < 1/2`) achieve exponent `E_HT_rand(p, q)`, matching `universal_gauge_converse`;
-6. `universal_irreducible_achievability`: an explicit `2N`-state strongly connected Run-of-Tails
-   Reset bandit achieves exponential regret decay `(p/q) exp(-(1/2) ln((1-q)/(1-p)) * 2N)`
-   throughout all `0 < q < p < 1`.
+5. `outer_triangles_exact_capacity`: existence of `2N`-state deterministic bandits achieving
+   exponent `E_HT_rand(p, q)` — an irreducible `2N`-state machine for `1/2 < q < p < 1` (`N ≥ 1`,
+   witnessed in the proof by Tsetlin's linear-tactic automaton) and an unrestricted `2N`-state
+   machine for `0 < q < p < 1/2` (`N ≥ 2`, witnessed in the proof by a two-absorber Double Tsetlin
+   Trap) — matching `universal_gauge_converse`;
+6. `universal_irreducible_achievability`: existence of an irreducible `2N`-state deterministic
+   bandit (witnessed in the proof by a Run-of-Tails Reset machine) achieving exponential regret
+   decay `(p/q) exp(-(1/2) ln((1-q)/(1-p)) * 2N)` throughout all `0 < q < p < 1`.
 -/
 
 namespace CoverHellmanBandit
@@ -207,9 +210,10 @@ theorem universal_gauge_converse (p q : ℝ)
   sorry
 
 /-- **Exact `S = 2` Robbins (1956) Solution and Randomization Dichotomy**:
-Across all `0 < q < p < 1`, the minimum asymptotic Cesàro regret over all 2-state
-deterministic bandits is `(1 - p) / (2 - p - q)` (attained by an irreducible Win-Stay
-Lose-Shift machine), which matches Cover & Hellman's 2-state randomized infimum
+Across all `0 < q < p < 1`, every 2-state deterministic bandit has asymptotic Cesàro regret
+at least `(1 - p) / (2 - p - q)`, there exists an irreducible 2-state deterministic bandit
+attaining `(1 - p) / (2 - p - q)` (witnessed in the proof by Robbins's Win-Stay Lose-Shift
+rule), and `(1 - p) / (2 - p - q)` equals Cover & Hellman's 2-state randomized infimum
 `R_TAB_rand 2 p q = 1 / (l̄ + 1)` if and only if `1 ≤ p + q`. -/
 theorem robbins_two_state_dichotomy (p q : ℝ)
     (hq0 : 0 < q) (hqp : q < p) (hp1 : p < 1) :
@@ -244,12 +248,14 @@ theorem universal_strict_randomization_gap (p q : ℝ)
   sorry
 
 /-- **Exact Outer-Triangle Deterministic Bandit Exponent `E_HT_rand(p, q)` (`S = 2N`)**:
-(1) For `1/2 < q < p < 1` and every `N ≥ 1`, an explicit irreducible `2N`-state Tsetlin
-    bandit achieves asymptotic regret `≤ (p / (2q - 1)) exp(-E_HT_rand(p, q) * 2N)`.
-(2) For `0 < q < p < 1/2` and every `N ≥ 2`, an explicit `2N`-state two-absorber Double
-    Tsetlin Trap bandit achieves asymptotic regret
+(1) For `1/2 < q < p < 1` and every `N ≥ 1`, there exists an irreducible `2N`-state
+    deterministic bandit achieving asymptotic regret `≤ (p / (2q - 1)) exp(-E_HT_rand(p, q) * 2N)`
+    (witnessed in the proof by Tsetlin's linear-tactic automaton).
+(2) For `0 < q < p < 1/2` and every `N ≥ 2`, there exists a `2N`-state deterministic bandit
+    (with no structural condition imposed in the statement; witnessed in the proof by a
+    two-absorber Double Tsetlin Trap) achieving asymptotic regret
     `≤ (γ(p, q)(1 - p) / (1 - 2p)) exp(-E_HT_rand(p, q) * 2N)`.
-Combined with `universal_gauge_converse`, these constructions match the single-coin
+Combined with `universal_gauge_converse`, these existence bounds match the single-coin
 exponent `E_HT_rand(p, q) < E_TAB_rand(p, q)` throughout `(p - 1/2)(q - 1/2) > 0`. -/
 theorem outer_triangles_exact_capacity (p q : ℝ)
     (hq0 : 0 < q) (hqp : q < p) (hp1 : p < 1) :
@@ -267,9 +273,9 @@ theorem outer_triangles_exact_capacity (p q : ℝ)
   sorry
 
 /-- **Universal Strongly Connected Deterministic Bandit Achievability Across All `0 < q < p < 1`**:
-For every `0 < q < p < 1` and every `N ≥ 1`, an explicit irreducible `2N`-state
-Run-of-Tails Reset bandit achieves exponential regret decay
-`R_inf ≤ (p / q) exp(-(1/2) ln((1 - q)/(1 - p)) * 2N)`. -/
+For every `0 < q < p < 1` and every `N ≥ 1`, there exists an irreducible `2N`-state
+deterministic bandit (witnessed in the proof by a Run-of-Tails Reset automaton) achieving
+exponential regret decay `R_inf ≤ (p / q) exp(-(1/2) ln((1 - q)/(1 - p)) * 2N)`. -/
 theorem universal_irreducible_achievability (p q : ℝ)
     (hq0 : 0 < q) (hqp : q < p) (hp1 : p < 1)
     (N : ℕ) (hN : 1 ≤ N) :

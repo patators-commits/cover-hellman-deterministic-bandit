@@ -5,7 +5,7 @@ project:
   name: "Deterministic Time-Invariant Finite-Memory Two-Armed Bandit Theory"
   description: >-
     Unconditional finite-size converse, strict randomization gap, exact two-state
-    dichotomy, and constructive achievability theory for the Robbins (1956) and
+    dichotomy, and existential achievability theory for the Robbins (1956) and
     Cover-Hellman (1970) deterministic time-invariant finite-memory two-armed
     bandit problem (TABP) across the entire open parameter triangle 0 < q < p < 1.
     Without any unichain, irreducibility, or aperiodicity assumption on the
@@ -20,19 +20,23 @@ project:
     (1/2) * exp(-E_HT_rand(p, q) * S) for every S >= 2 and every deterministic
     S-state bandit, proving that Cover and Hellman's two-coin exponent advantage
     completely vanishes without state-arm randomization; (3) the exact S = 2
-    Robbins (1956) optimum min R_inf = (1 - p)/(2 - p - q), showing equality with
-    Cover and Hellman's randomized 2-state infimum 1/(l_bar + 1) if and only if
-    1 <= p + q; (4) an unconditional finite-S converse
+    deterministic lower bound R_inf >= (1 - p)/(2 - p - q) together with existence
+    of an irreducible 2-state achiever (witnessed in the proof by Robbins's 1956
+    Win-Stay Lose-Shift rule), showing equality with Cover and Hellman's
+    randomized 2-state infimum 1/(l_bar + 1) if and only if 1 <= p + q; (4) an
+    unconditional finite-S converse
     R_inf >= (c_TAB(p, q) / S^2) * exp(-(E_TAB_rand(p, q) - eta_TAB(p, q)) * S)
     for all S >= 1 across all 0 < q < p < 1 (including the symmetric diagonal
     p + q = 1 and arbitrary multi-recurrent graphs), establishing a universal
-    strict asymptotic regret-exponent gap below E_TAB_rand(p, q); (5) exact
-    outer-triangle achievability of the single-coin exponent E_HT_rand(p, q) for
-    S = 2N via an irreducible Tsetlin machine on 1/2 < q < p < 1 (N >= 1) and a
-    two-absorber Double Tsetlin Trap on 0 < q < p < 1/2 (N >= 2); and (6) an
-    explicit strongly connected 2N-state Run-of-Tails Reset bandit achieving
-    exponential regret decay (p/q) * exp(-(1/2) * ln((1 - q)/(1 - p)) * 2N)
-    throughout all 0 < q < p < 1.
+    strict asymptotic regret-exponent gap below E_TAB_rand(p, q); (5) outer-triangle
+    existence of 2N-state deterministic bandits achieving the single-coin exponent
+    E_HT_rand(p, q) — an irreducible 2N-state machine on 1/2 < q < p < 1 (N >= 1,
+    witnessed in the proof by Tsetlin's linear-tactic automaton) and an unrestricted
+    2N-state machine on 0 < q < p < 1/2 (N >= 2, witnessed in the proof by a
+    two-absorber Double Tsetlin Trap); and (6) existence of an irreducible 2N-state
+    deterministic bandit (witnessed in the proof by a Run-of-Tails Reset machine)
+    achieving exponential regret decay
+    (p/q) * exp(-(1/2) * ln((1 - q)/(1 - p)) * 2N) throughout all 0 < q < p < 1.
   authors:
     - "Aleksei Voskresenskii"
   license: "Apache-2.0"
@@ -53,11 +57,12 @@ sources:
       Original theorems and proofs first presented in this formalization:
       the exact non-unichain gauge-potential finite-S converse collapsing the
       two-coin advantage to E_HT_rand(p, q), the S = 2 Robbins vs. Cover-Hellman
-      randomization dichotomy (p + q >= 1), the universal strict asymptotic
+      randomization dichotomy (1 <= p + q), the universal strict asymptotic
       regret-exponent gap E_TAB_rand(p, q) - eta_TAB(p, q) across all
-      0 < q < p < 1 including p + q = 1, the Double Tsetlin Trap achieving
-      E_HT_rand(p, q) for 0 < q < p < 1/2, and the universal strongly connected
-      Run-of-Tails Reset achievability bound.
+      0 < q < p < 1 including p + q = 1, the low-reward 0 < q < p < 1/2 existence
+      bound achieving E_HT_rand(p, q) (proved via a two-absorber Double Tsetlin
+      Trap witness), and the universal irreducible 2N-state achievability bound
+      (proved via a Run-of-Tails Reset witness).
     author_endorsement: "participated"
   - title: "The Two-Armed-Bandit Problem with Time-Invariant Finite Memory"
     authors:
@@ -65,14 +70,15 @@ sources:
       - "Martin E. Hellman"
     id: "https://doi.org/10.1109/TIT.1970.1054427"
     type: "paper"
-    location: "IEEE Transactions on Information Theory, 16(2):185-195, 1970 (Sections I, III, Theorem 3, Eq. 51)"
+    location: "IEEE Transactions on Information Theory, 16(2):185-195, 1970 (Sections I, III, IV, Theorem 3, Eq. 51)"
     relationship: "background"
     note: >-
       Formulates the time-invariant S-state finite-memory two-armed bandit
-      problem under Cesaro regret, proves the optimal randomized infimum
-      R_TAB_rand(S; p, q) = 1 / (l_bar^(S-1) + 1) with two-coin exponent
-      E_TAB_rand(p, q) = ln max(p/q, (1 - q)/(1 - p)), and contrasts randomized
-      machines against deterministic Tsetlin-type automata.
+      problem under Cesaro regret, proves the general S-state converse and optimal
+      infimum R_TAB_rand(S; p, q) = 1 / (l_bar^(S-1) + 1) with two-coin exponent
+      E_TAB_rand(p, q) = ln max(p/q, (1 - q)/(1 - p)) for randomized machines, and
+      evaluates specific deterministic Tsetlin-type automata without proving an
+      arbitrary-graph deterministic converse.
     author_endorsement: "not-contacted"
   - title: "A Sequential Decision Problem with a Finite Memory"
     authors:
@@ -82,7 +88,7 @@ sources:
     location: "Proceedings of the National Academy of Sciences of the USA, 42(12):920-923, 1956"
     relationship: "background"
     note: >-
-      Initiates the finite-memory two-armed bandit problem and introduces
+      Initiates the finite-memory two-armed bandit problem and analyzes specific
       deterministic Win-Stay Lose-Shift and run-length memory rules, including
       the 2-state regret (1 - p)/(2 - p - q).
     author_endorsement: "not-contacted"
@@ -93,8 +99,9 @@ sources:
     location: "Avtomatika i Telemekhanika, 22(10):1345-1354, 1961 (Automation and Remote Control, 22(10):1210-1219)"
     relationship: "background"
     note: >-
-      Introduces the 2N-state deterministic linear-tactic automaton L_{2N, 2},
-      analyzed for 1/2 < q < p < 1 in outer_triangles_exact_capacity.
+      Introduces and analyzes the irreducible 2N-state deterministic linear-tactic
+      automaton L_{2N, 2}, which serves as the proof witness for the high-reward
+      branch (1/2 < q < p < 1) of outer_triangles_exact_capacity.
     author_endorsement: "not-contacted"
   - title: "Learning with Finite Memory"
     authors:
@@ -117,8 +124,8 @@ sources:
     location: "The Annals of Mathematical Statistics, 42(3):1075-1078, 1971"
     relationship: "background"
     note: >-
-      Demonstrates memory savings from transition randomization in finite-memory
-      learning and decision problems.
+      Demonstrates memory savings from transition randomization in passive
+      finite-memory hypothesis testing.
     author_endorsement: "not-contacted"
   - title: "The Effects of Randomization on Finite-Memory Decision Schemes"
     authors:
@@ -128,8 +135,8 @@ sources:
     location: "IEEE Transactions on Information Theory, 18(4):499-502, 1972"
     relationship: "background"
     note: >-
-      Analyzes structural limitations of deterministic finite-memory decision
-      rules versus randomized transitions.
+      Analyzes structural limitations of deterministic finite-memory hypothesis-testing
+      and decision rules versus randomized transitions on small-state examples.
     author_endorsement: "not-contacted"
 
 related_formalizations:
@@ -150,21 +157,35 @@ status:
     (2) universal_gauge_converse: unconditional Cesaro convergence and exact
     non-unichain finite-size lower bound R_inf >= 1 / (1 + ell_T * gamma^((S-2)/2))
     >= (1/2) exp(-E_HT_rand * S) for every S >= 2 and every deterministic S-state
-    bandit; (3) robbins_two_state_dichotomy: exact S = 2 deterministic optimum
-    (1 - p)/(2 - p - q) and the threshold 1 <= p + q for matching R_TAB_rand 2 p q;
-    (4) universal_strict_randomization_gap: unconditional finite-S lower bound
+    bandit; (3) robbins_two_state_dichotomy: universal S = 2 deterministic lower
+    bound (1 - p)/(2 - p - q), existence of an irreducible 2-state achiever
+    (witnessed in Achievability.lean by Win-Stay Lose-Shift), and the threshold
+    1 <= p + q for matching R_TAB_rand 2 p q; (4) universal_strict_randomization_gap:
+    unconditional finite-S lower bound
     R_inf >= (c_TAB(p, q) / S^2) exp(-(E_TAB_rand(p, q) - eta_TAB(p, q)) * S) for
     all S >= 1 across all 0 < q < p < 1 (including p + q = 1 and reducible or
-    multi-recurrent graphs); (5) outer_triangles_exact_capacity: explicit 2N-state
-    bandits (irreducible Tsetlin for 1/2 < q < p < 1, N >= 1, and two-absorber
-    Double Tsetlin Trap for 0 < q < p < 1/2, N >= 2) achieving exponent
-    E_HT_rand(p, q); and (6) universal_irreducible_achievability: explicit
-    strongly connected 2N-state Run-of-Tails Reset bandit achieving
-    (p/q) exp(-(1/2) ln((1 - q)/(1 - p)) * 2N) across all 0 < q < p < 1. The
-    exact optimal deterministic bandit exponent inside the straddling region
-    0 < q <= 1/2 <= p < 1 (where it lies strictly between (1/2) ln((1-q)/(1-p))
-    and E_TAB_rand - eta_TAB) remains open and is outside the scope of this
-    development.
+    multi-recurrent graphs); (5) outer_triangles_exact_capacity: existence of an
+    irreducible 2N-state deterministic bandit achieving exponent E_HT_rand(p, q)
+    for 1/2 < q < p < 1 (N >= 1, witnessed in Achievability.lean by Tsetlin's
+    linear-tactic automaton) and existence of a 2N-state deterministic bandit
+    (with no structural condition imposed in the statement; witnessed in
+    Achievability.lean by a two-absorber Double Tsetlin Trap) achieving exponent
+    E_HT_rand(p, q) for 0 < q < p < 1/2 (N >= 2); and
+    (6) universal_irreducible_achievability: existence of an irreducible 2N-state
+    deterministic bandit (witnessed in Achievability.lean by a Run-of-Tails Reset
+    automaton) achieving R_inf <= (p/q) exp(-(1/2) ln((1 - q)/(1 - p)) * 2N) across
+    all 0 < q < p < 1. Consequently, this development settles the exact S = 2
+    deterministic optimum across all 0 < q < p < 1 and settles the exact even-state
+    asymptotic deterministic regret exponent E_HT_rand(p, q) on both outer triangles
+    1/2 < q < p < 1 and 0 < q < p < 1/2. Inside the straddling region
+    0 < q <= 1/2 <= p < 1, the proved theorems establish inclusive bounds on the
+    achievable even-state deterministic exponent — at least
+    (1/2) ln((1 - q)/(1 - p)) (by universal_irreducible_achievability) and at most
+    min(E_HT_rand(p, q), E_TAB_rand(p, q) - eta_TAB(p, q)) (by
+    universal_gauge_converse and universal_strict_randomization_gap, allowing
+    equality at either endpoint) — while exact matching of the optimal exponent in
+    0 < q <= 1/2 <= p < 1 and exact finite-size odd-S prefactors for S >= 3 are
+    left unresolved here.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -187,8 +208,8 @@ automation:
         exhaustive 110-digit Decimal verification suite (68,374 checks across
         all 128 S=2 bandits, all 5,832 canonical S=3 bandits, 450 adversarial
         non-unichain/periodic/multi-recurrent bandits, and constructive families)
-        and Lean 4.37.1 + Mathlib v4.37.1 formalization verified across 6
-        independent proof kernels via lake comparator.
+        and Lean 4.37.1 + Mathlib v4.37.1 formalization verified with Lean,
+        con-ron, and NanoDa via lake comparator.
       cost:
         wall_time: "1 day"
         spend_usd: "subscription-based"
@@ -197,15 +218,15 @@ automation:
         Quarantined cross-architecture assault rounds tasked rival models with
         refuting candidate deterministic bandit converses (revealing exact
         zero-drift cancellation on mixed arm cuts (A, B) and (B, A) and
-        discovering the two-absorber Double Tsetlin Trap for 0 < q < p < 1/2),
-        followed by a formal quantifier court auditing the pinned Challenge.lean
-        contract before full Lean 4 proof synthesis.
+        discovering the two-absorber Double Tsetlin Trap witness for
+        0 < q < p < 1/2), followed by a formal quantifier court auditing the
+        pinned Challenge.lean contract before full Lean 4 proof synthesis.
   spend_usd: "subscription-based"
   notes: >-
     Research directed and audited by Aleksei Voskresenskii (ORCID
     0009-0001-8385-9704) using the Voroshilov Club (REALITH) cross-architecture
-    falsification engine, followed by complete formalization and multi-kernel
-    verification in Lean 4.37.1.
+    falsification engine, followed by complete formalization in Lean 4.37.1 and
+    verification by Lean, con-ron, and NanoDa via lake comparator.
 
 fidelity:
   divergences: >-
@@ -215,7 +236,14 @@ fidelity:
     R_TAB_rand represent the exact time-invariant deterministic S-state
     finite-memory two-armed bandit model under uniform prior (1/2, 1/2) on
     {(p, q), (q, p)} and Cesaro time-averaged inferior-arm pull probability,
-    with no unichain, irreducibility, or aperiodicity assumptions added.
+    with no unichain, irreducibility, or aperiodicity assumptions added. Note
+    that the achievability conclusions in Challenge.lean (theorems 3, 5, and 6)
+    are stated existentially over deterministic rules (requiring IsIrreducible f
+    for S = 2, for 1/2 < q < p < 1, and for universal_irreducible_achievability,
+    and placing no structural predicate on the 0 < q < p < 1/2 witness); the
+    specific Win-Stay Lose-Shift, Tsetlin, two-absorber Double Tsetlin Trap, and
+    Run-of-Tails Reset automata are properties of the explicit proof witnesses
+    constructed in CoverHellmanBandit/Achievability.lean.
 
 review:
   status: "self-assessed"
@@ -226,8 +254,7 @@ review:
     validated all 6 theorems and intermediate gauge-cut and midpoint-drift
     inequalities in 110-digit Decimal arithmetic across 68,374 checks (0
     discrepancies); and verified Solution.lean against Challenge.lean with Lean
-    4.37.1 and lake comparator --paranoid across 6 independent proof kernels
-    using only standard axioms.
+    4.37.1, con-ron, and NanoDa via lake comparator using only standard axioms.
 
 alignment:
   namespace: "CoverHellmanBandit"
@@ -246,22 +273,22 @@ alignment:
       lean: "CoverHellmanBandit.robbins_two_state_dichotomy"
       module: "Solution"
       status: "proved"
-      note: "Proves exact S = 2 deterministic minimum regret (1 - p)/(2 - p - q) via irreducible Win-Stay Lose-Shift, matching R_TAB_rand 2 p q iff 1 <= p + q."
+      note: "Proves universal S = 2 lower bound R_inf >= (1 - p)/(2 - p - q), existence of an irreducible 2-state achiever (witnessed in Achievability.lean by Win-Stay Lose-Shift), and equality with R_TAB_rand 2 p q iff 1 <= p + q."
     - source: "Original proof: Unconditional finite-S converse and universal strict asymptotic regret-exponent gap"
       lean: "CoverHellmanBandit.universal_strict_randomization_gap"
       module: "Solution"
       status: "proved"
       note: "Proves cesaroRegret -> R_inf >= (c_TAB(p, q) / S^2) exp(-(E_TAB_rand(p, q) - eta_TAB(p, q)) * S) for all S >= 1 across all 0 < q < p < 1, including p + q = 1 and multi-recurrent graphs."
-    - source: "Original proof & Tsetlin (1961): Exact outer-triangle deterministic bandit exponent E_HT_rand(p, q) for S = 2N"
+    - source: "Original proof & Tsetlin (1961): Outer-triangle existence of 2N-state deterministic bandits achieving exponent E_HT_rand(p, q)"
       lean: "CoverHellmanBandit.outer_triangles_exact_capacity"
       module: "Solution"
       status: "proved"
-      note: "Constructs an irreducible 2N-state Tsetlin bandit for 1/2 < q < p < 1 (N >= 1) and a 2N-state two-absorber Double Tsetlin Trap for 0 < q < p < 1/2 (N >= 2), both achieving exponent E_HT_rand(p, q)."
-    - source: "Original proof: Universal strongly connected deterministic bandit achievability across all 0 < q < p < 1"
+      note: "Proves existence of an irreducible 2N-state bandit achieving exponent E_HT_rand(p, q) for 1/2 < q < p < 1 (N >= 1, witnessed in Achievability.lean by Tsetlin's linear-tactic automaton) and existence of an unrestricted 2N-state bandit achieving exponent E_HT_rand(p, q) for 0 < q < p < 1/2 (N >= 2, witnessed in Achievability.lean by a two-absorber Double Tsetlin Trap)."
+    - source: "Original proof: Universal irreducible 2N-state deterministic bandit achievability across all 0 < q < p < 1"
       lean: "CoverHellmanBandit.universal_irreducible_achievability"
       module: "Solution"
       status: "proved"
-      note: "Constructs an explicit strongly connected 2N-state Run-of-Tails Reset bandit achieving R_inf <= (p/q) exp(-(1/2) ln((1 - q)/(1 - p)) * 2N) for all N >= 1 and 0 < q < p < 1."
+      note: "Proves existence of an irreducible 2N-state deterministic bandit (witnessed in Achievability.lean by a Run-of-Tails Reset automaton) achieving R_inf <= (p/q) exp(-(1/2) ln((1 - q)/(1 - p)) * 2N) for all N >= 1 and 0 < q < p < 1."
 
 acknowledgements: >-
   Lean 4 (v4.37.1), Mathlib4, leanprover/comparator, and the Palomar Registry
