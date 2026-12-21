@@ -1,0 +1,268 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Deterministic Time-Invariant Finite-Memory Two-Armed Bandit Theory"
+  description: >-
+    Unconditional finite-size converse, strict randomization gap, exact two-state
+    dichotomy, and constructive achievability theory for the Robbins (1956) and
+    Cover-Hellman (1970) deterministic time-invariant finite-memory two-armed
+    bandit problem (TABP) across the entire open parameter triangle 0 < q < p < 1.
+    Without any unichain, irreducibility, or aperiodicity assumption on the
+    deterministic S-state transition rule f : Fin S -> Bool -> Fin S and
+    deterministic arm rule e : Fin S -> Bool, this formalization proves six
+    principal results: (1) explicit closed-form elementary functions
+    0 < eta_TAB(p, q) < E_TAB_rand(p, q) and c_TAB(p, q) > 0 across all
+    0 < q < p < 1, together with Cover and Hellman's two-coin inequality
+    E_HT_rand(p, q) <= E_TAB_rand(p, q) (strict iff p + q != 1); (2) an exact
+    finite-size non-unichain gauge-potential converse proving Cesaro convergence
+    cesaroRegret -> R_inf >= 1 / (1 + ell_T(p, q) * gamma(p, q)^((S - 2)/2)) >=
+    (1/2) * exp(-E_HT_rand(p, q) * S) for every S >= 2 and every deterministic
+    S-state bandit, proving that Cover and Hellman's two-coin exponent advantage
+    completely vanishes without state-arm randomization; (3) the exact S = 2
+    Robbins (1956) optimum min R_inf = (1 - p)/(2 - p - q), showing equality with
+    Cover and Hellman's randomized 2-state infimum 1/(l_bar + 1) if and only if
+    1 <= p + q; (4) an unconditional finite-S converse
+    R_inf >= (c_TAB(p, q) / S^2) * exp(-(E_TAB_rand(p, q) - eta_TAB(p, q)) * S)
+    for all S >= 1 across all 0 < q < p < 1 (including the symmetric diagonal
+    p + q = 1 and arbitrary multi-recurrent graphs), establishing a universal
+    strict asymptotic regret-exponent gap below E_TAB_rand(p, q); (5) exact
+    outer-triangle achievability of the single-coin exponent E_HT_rand(p, q) for
+    S = 2N via an irreducible Tsetlin machine on 1/2 < q < p < 1 (N >= 1) and a
+    two-absorber Double Tsetlin Trap on 0 < q < p < 1/2 (N >= 2); and (6) an
+    explicit strongly connected 2N-state Run-of-Tails Reset bandit achieving
+    exponential regret decay (p/q) * exp(-(1/2) * ln((1 - q)/(1 - p)) * 2N)
+    throughout all 0 < q < p < 1.
+  authors:
+    - "Aleksei Voskresenskii"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Aleksei Voskresenskii"
+
+classification:
+  arxiv: ["cs.IT", "math.ST", "cs.LG", "math.PR"]
+  msc2020: ["62L05", "94A15", "60J10", "68Q45"]
+
+sources:
+  - title: "Deterministic Time-Invariant Finite-Memory Two-Armed Bandit Theory Across All 0 < q < p < 1"
+    authors:
+      - "Aleksei Voskresenskii"
+    type: "original-proof"
+    relationship: "other"
+    note: >-
+      Original theorems and proofs first presented in this formalization:
+      the exact non-unichain gauge-potential finite-S converse collapsing the
+      two-coin advantage to E_HT_rand(p, q), the S = 2 Robbins vs. Cover-Hellman
+      randomization dichotomy (p + q >= 1), the universal strict asymptotic
+      regret-exponent gap E_TAB_rand(p, q) - eta_TAB(p, q) across all
+      0 < q < p < 1 including p + q = 1, the Double Tsetlin Trap achieving
+      E_HT_rand(p, q) for 0 < q < p < 1/2, and the universal strongly connected
+      Run-of-Tails Reset achievability bound.
+    author_endorsement: "participated"
+  - title: "The Two-Armed-Bandit Problem with Time-Invariant Finite Memory"
+    authors:
+      - "Thomas M. Cover"
+      - "Martin E. Hellman"
+    id: "https://doi.org/10.1109/TIT.1970.1054427"
+    type: "paper"
+    location: "IEEE Transactions on Information Theory, 16(2):185-195, 1970 (Sections I, III, Theorem 3, Eq. 51)"
+    relationship: "background"
+    note: >-
+      Formulates the time-invariant S-state finite-memory two-armed bandit
+      problem under Cesaro regret, proves the optimal randomized infimum
+      R_TAB_rand(S; p, q) = 1 / (l_bar^(S-1) + 1) with two-coin exponent
+      E_TAB_rand(p, q) = ln max(p/q, (1 - q)/(1 - p)), and contrasts randomized
+      machines against deterministic Tsetlin-type automata.
+    author_endorsement: "not-contacted"
+  - title: "A Sequential Decision Problem with a Finite Memory"
+    authors:
+      - "Herbert Robbins"
+    id: "https://doi.org/10.1073/pnas.42.12.920"
+    type: "paper"
+    location: "Proceedings of the National Academy of Sciences of the USA, 42(12):920-923, 1956"
+    relationship: "background"
+    note: >-
+      Initiates the finite-memory two-armed bandit problem and introduces
+      deterministic Win-Stay Lose-Shift and run-length memory rules, including
+      the 2-state regret (1 - p)/(2 - p - q).
+    author_endorsement: "not-contacted"
+  - title: "On the Behavior of Finite Automata in Random Media"
+    authors:
+      - "Mikhail L. Tsetlin"
+    type: "paper"
+    location: "Avtomatika i Telemekhanika, 22(10):1345-1354, 1961 (Automation and Remote Control, 22(10):1210-1219)"
+    relationship: "background"
+    note: >-
+      Introduces the 2N-state deterministic linear-tactic automaton L_{2N, 2},
+      analyzed for 1/2 < q < p < 1 in outer_triangles_exact_capacity.
+    author_endorsement: "not-contacted"
+  - title: "Learning with Finite Memory"
+    authors:
+      - "Martin E. Hellman"
+      - "Thomas M. Cover"
+    id: "https://doi.org/10.1214/aoms/1177696958"
+    type: "paper"
+    location: "The Annals of Mathematical Statistics, 41(3):765-782, 1970"
+    relationship: "background"
+    note: >-
+      Companion paper establishing the passive single-coin randomized finite-memory
+      hypothesis-testing exponent E_HT_rand(p, q) = (1/2) ln((p(1 - q))/(q(1 - p))).
+    author_endorsement: "not-contacted"
+  - title: "On Memory Saved by Randomization"
+    authors:
+      - "Martin E. Hellman"
+      - "Thomas M. Cover"
+    id: "https://doi.org/10.1214/aoms/1177693334"
+    type: "paper"
+    location: "The Annals of Mathematical Statistics, 42(3):1075-1078, 1971"
+    relationship: "background"
+    note: >-
+      Demonstrates memory savings from transition randomization in finite-memory
+      learning and decision problems.
+    author_endorsement: "not-contacted"
+  - title: "The Effects of Randomization on Finite-Memory Decision Schemes"
+    authors:
+      - "Martin E. Hellman"
+    id: "https://doi.org/10.1109/TIT.1972.1054851"
+    type: "paper"
+    location: "IEEE Transactions on Information Theory, 18(4):499-502, 1972"
+    relationship: "background"
+    note: >-
+      Analyzes structural limitations of deterministic finite-memory decision
+      rules versus randomized transitions.
+    author_endorsement: "not-contacted"
+
+related_formalizations:
+  - id: "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-21-000016&version=1"
+    relationship: "other"
+    note: >-
+      Companion Lean 4.37.1 formalization (PALOMAR-2026-12-21-000016) proving the
+      unconditional converse for passive single-coin deterministic finite-memory
+      binary hypothesis testing across all 0 < q < p < 1.
+
+status:
+  scope: >-
+    Complete sorry-free formalization of all six advertised theorems in
+    Challenge.lean across the entire open parameter triangle 0 < q < p < 1:
+    (1) eta_TAB_pos_and_two_coin_gap: strict positivity and strict ceiling
+    0 < eta_TAB(p, q) < E_TAB_rand(p, q), c_TAB(p, q) > 0, and Cover-Hellman's
+    two-coin inequality E_HT_rand(p, q) <= E_TAB_rand(p, q) (strict iff p + q != 1);
+    (2) universal_gauge_converse: unconditional Cesaro convergence and exact
+    non-unichain finite-size lower bound R_inf >= 1 / (1 + ell_T * gamma^((S-2)/2))
+    >= (1/2) exp(-E_HT_rand * S) for every S >= 2 and every deterministic S-state
+    bandit; (3) robbins_two_state_dichotomy: exact S = 2 deterministic optimum
+    (1 - p)/(2 - p - q) and the threshold 1 <= p + q for matching R_TAB_rand 2 p q;
+    (4) universal_strict_randomization_gap: unconditional finite-S lower bound
+    R_inf >= (c_TAB(p, q) / S^2) exp(-(E_TAB_rand(p, q) - eta_TAB(p, q)) * S) for
+    all S >= 1 across all 0 < q < p < 1 (including p + q = 1 and reducible or
+    multi-recurrent graphs); (5) outer_triangles_exact_capacity: explicit 2N-state
+    bandits (irreducible Tsetlin for 1/2 < q < p < 1, N >= 1, and two-absorber
+    Double Tsetlin Trap for 0 < q < p < 1/2, N >= 2) achieving exponent
+    E_HT_rand(p, q); and (6) universal_irreducible_achievability: explicit
+    strongly connected 2N-state Run-of-Tails Reset bandit achieving
+    (p/q) exp(-(1/2) ln((1 - q)/(1 - p)) * 2N) across all 0 < q < p < 1. The
+    exact optimal deterministic bandit exponent inside the straddling region
+    0 < q <= 1/2 <= p < 1 (where it lies strictly between (1/2) ln((1-q)/(1-p))
+    and E_TAB_rand - eta_TAB) remains open and is outside the scope of this
+    development.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "gpt-6.3-astra"
+        - "claude-opus-5.5"
+        - "gemini-4-carbon"
+        - "gemini-4-neon"
+      framework: "Voroshilov Club (REALITH Cross-Architecture Quarantine & Contact Falsification Engine) + Google Antigravity"
+      tool_setup: >-
+        Adversarial multi-model mathematical proof discovery, quantifier audit,
+        and falsification protocol (Voroshilov Club / REALITH), paired with an
+        exhaustive 110-digit Decimal verification suite (68,374 checks across
+        all 128 S=2 bandits, all 5,832 canonical S=3 bandits, 450 adversarial
+        non-unichain/periodic/multi-recurrent bandits, and constructive families)
+        and Lean 4.37.1 + Mathlib v4.37.1 formalization verified across 6
+        independent proof kernels via lake comparator.
+      cost:
+        wall_time: "1 day"
+        spend_usd: "subscription-based"
+        hardware: "local Windows workstation + cloud model APIs"
+      prompting_notes: >-
+        Quarantined cross-architecture assault rounds tasked rival models with
+        refuting candidate deterministic bandit converses (revealing exact
+        zero-drift cancellation on mixed arm cuts (A, B) and (B, A) and
+        discovering the two-absorber Double Tsetlin Trap for 0 < q < p < 1/2),
+        followed by a formal quantifier court auditing the pinned Challenge.lean
+        contract before full Lean 4 proof synthesis.
+  spend_usd: "subscription-based"
+  notes: >-
+    Research directed and audited by Aleksei Voskresenskii (ORCID
+    0009-0001-8385-9704) using the Voroshilov Club (REALITH) cross-architecture
+    falsification engine, followed by complete formalization and multi-kernel
+    verification in Lean 4.37.1.
+
+fidelity:
+  divergences: >-
+    None from the classical Robbins (1956) and Cover-Hellman (1970, IEEE Trans.
+    Inf. Theory 16(2):185-195, Section III) formulation: TransRule, ArmRule,
+    initDist, armBias0, armBias1, banditStep, stepRegret, cesaroRegret, and
+    R_TAB_rand represent the exact time-invariant deterministic S-state
+    finite-memory two-armed bandit model under uniform prior (1/2, 1/2) on
+    {(p, q), (q, p)} and Cesaro time-averaged inferior-arm pull probability,
+    with no unichain, irreducibility, or aperiodicity assumptions added.
+
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: >-
+    Audited every definition and theorem signature in Challenge.lean against
+    Robbins (1956) and Cover & Hellman (1970, Eqs. 22-24 and Theorem 3, Eq. 51);
+    validated all 6 theorems and intermediate gauge-cut and midpoint-drift
+    inequalities in 110-digit Decimal arithmetic across 68,374 checks (0
+    discrepancies); and verified Solution.lean against Challenge.lean with Lean
+    4.37.1 and lake comparator --paranoid across 6 independent proof kernels
+    using only standard axioms.
+
+alignment:
+  namespace: "CoverHellmanBandit"
+  statements:
+    - source: "Original proof & Cover-Hellman (1970, Theorem 3): Positivity of gap constants and two-coin inequality"
+      lean: "CoverHellmanBandit.eta_TAB_pos_and_two_coin_gap"
+      module: "Solution"
+      status: "proved"
+      note: "Proves 0 < eta_TAB(p, q) < E_TAB_rand(p, q), c_TAB(p, q) > 0, and E_HT_rand(p, q) <= E_TAB_rand(p, q) with strict inequality iff p + q != 1."
+    - source: "Original proof: Exact finite-size non-unichain gauge-potential converse and collapse of two-coin advantage"
+      lean: "CoverHellmanBandit.universal_gauge_converse"
+      module: "Solution"
+      status: "proved"
+      note: "Proves cesaroRegret -> R_inf >= 1 / (1 + ell_T(p, q) * gamma(p, q)^((S - 2)/2)) >= (1/2) exp(-E_HT_rand(p, q) * S) for every S >= 2 and every deterministic S-state bandit."
+    - source: "Original proof, Robbins (1956), & Cover-Hellman (1970): Exact S = 2 deterministic solution and randomization threshold"
+      lean: "CoverHellmanBandit.robbins_two_state_dichotomy"
+      module: "Solution"
+      status: "proved"
+      note: "Proves exact S = 2 deterministic minimum regret (1 - p)/(2 - p - q) via irreducible Win-Stay Lose-Shift, matching R_TAB_rand 2 p q iff 1 <= p + q."
+    - source: "Original proof: Unconditional finite-S converse and universal strict asymptotic regret-exponent gap"
+      lean: "CoverHellmanBandit.universal_strict_randomization_gap"
+      module: "Solution"
+      status: "proved"
+      note: "Proves cesaroRegret -> R_inf >= (c_TAB(p, q) / S^2) exp(-(E_TAB_rand(p, q) - eta_TAB(p, q)) * S) for all S >= 1 across all 0 < q < p < 1, including p + q = 1 and multi-recurrent graphs."
+    - source: "Original proof & Tsetlin (1961): Exact outer-triangle deterministic bandit exponent E_HT_rand(p, q) for S = 2N"
+      lean: "CoverHellmanBandit.outer_triangles_exact_capacity"
+      module: "Solution"
+      status: "proved"
+      note: "Constructs an irreducible 2N-state Tsetlin bandit for 1/2 < q < p < 1 (N >= 1) and a 2N-state two-absorber Double Tsetlin Trap for 0 < q < p < 1/2 (N >= 2), both achieving exponent E_HT_rand(p, q)."
+    - source: "Original proof: Universal strongly connected deterministic bandit achievability across all 0 < q < p < 1"
+      lean: "CoverHellmanBandit.universal_irreducible_achievability"
+      module: "Solution"
+      status: "proved"
+      note: "Constructs an explicit strongly connected 2N-state Run-of-Tails Reset bandit achieving R_inf <= (p/q) exp(-(1/2) ln((1 - q)/(1 - p)) * 2N) for all N >= 1 and 0 < q < p < 1."
+
+acknowledgements: >-
+  Lean 4 (v4.37.1), Mathlib4, leanprover/comparator, and the Palomar Registry
+  template maintainers.

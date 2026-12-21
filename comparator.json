@@ -1,0 +1,14 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "CoverHellmanBandit.eta_TAB_pos_and_two_coin_gap",
+    "CoverHellmanBandit.universal_gauge_converse",
+    "CoverHellmanBandit.robbins_two_state_dichotomy",
+    "CoverHellmanBandit.universal_strict_randomization_gap",
+    "CoverHellmanBandit.outer_triangles_exact_capacity",
+    "CoverHellmanBandit.universal_irreducible_achievability"
+  ],
+  "definition_names": [],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}
