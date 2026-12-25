@@ -1,0 +1,53 @@
+{
+  "title": "Deterministic Time-Invariant Finite-Memory Two-Armed Bandit Theory",
+  "upload_type": "software",
+  "description": "<p>Unconditional finite-size converse, strict randomization gap, exact two-state dichotomy, and existential achievability theory for the Robbins (1956) and Cover-Hellman (1970) deterministic time-invariant finite-memory two-armed bandit problem (TABP) across the entire open parameter triangle 0 &lt; q &lt; p &lt; 1. Without any unichain, irreducibility, or aperiodicity assumption on the deterministic S-state transition rule f : Fin S -&gt; Bool -&gt; Fin S and deterministic arm rule e : Fin S -&gt; Bool, this formalization proves six principal results: (1) explicit closed-form elementary functions 0 &lt; eta_TAB(p, q) &lt; E_TAB_rand(p, q) and c_TAB(p, q) &gt; 0 across all 0 &lt; q &lt; p &lt; 1, together with Cover and Hellman&#x27;s two-coin inequality E_HT_rand(p, q) &lt;= E_TAB_rand(p, q) (strict iff p + q != 1); (2) an exact finite-size non-unichain gauge-potential converse proving Cesaro convergence cesaroRegret -&gt; R_inf &gt;= 1 / (1 + ell_T(p, q) * gamma(p, q)^((S - 2)/2)) &gt;= (1/2) * exp(-E_HT_rand(p, q) * S) for every S &gt;= 2 and every deterministic S-state bandit, proving that Cover and Hellman&#x27;s two-coin exponent advantage completely vanishes without state-arm randomization; (3) the exact S = 2 deterministic lower bound R_inf &gt;= (1 - p)/(2 - p - q) together with existence of an irreducible 2-state achiever (witnessed in the proof by Robbins&#x27;s 1956 Win-Stay Lose-Shift rule), showing equality with Cover and Hellman&#x27;s randomized 2-state infimum 1/(l_bar + 1) if and only if 1 &lt;= p + q; (4) an unconditional finite-S converse R_inf &gt;= (c_TAB(p, q) / S^2) * exp(-(E_TAB_rand(p, q) - eta_TAB(p, q)) * S) for all S &gt;= 1 across all 0 &lt; q &lt; p &lt; 1 (including the symmetric diagonal p + q = 1 and arbitrary multi-recurrent graphs), establishing a universal strict asymptotic regret-exponent gap below E_TAB_rand(p, q); (5) outer-triangle existence of 2N-state deterministic bandits achieving the single-coin exponent E_HT_rand(p, q) — an irreducible 2N-state machine on 1/2 &lt; q &lt; p &lt; 1 (N &gt;= 1, witnessed in the proof by Tsetlin&#x27;s linear-tactic automaton) and an unrestricted 2N-state machine on 0 &lt; q &lt; p &lt; 1/2 (N &gt;= 2, witnessed in the proof by a two-absorber Double Tsetlin Trap); and (6) existence of an irreducible 2N-state deterministic bandit (witnessed in the proof by a Run-of-Tails Reset machine) achieving exponential regret decay (p/q) * exp(-(1/2) * ln((1 - q)/(1 - p)) * 2N) throughout all 0 &lt; q &lt; p &lt; 1.</p><p>Machine-verified in Lean 4 + Mathlib with zero <code>sorry</code>, connected to the Action Sufficiency formal research program (<a href=\"https://doi.org/10.5281/zenodo.25601139\">doi:10.5281/zenodo.25601139</a>; Concept DOI <a href=\"https://doi.org/10.5281/zenodo.25601138\">10.5281/zenodo.25601138</a>).</p>",
+  "creators": [
+    {
+      "name": "Voskresenskii, Aleksei",
+      "affiliation": "Independent Researcher",
+      "orcid": "0009-0001-8385-9704"
+    }
+  ],
+  "license": "Apache-2.0",
+  "keywords": [
+    "Lean 4",
+    "Mathlib",
+    "formal verification",
+    "Action Sufficiency Theory",
+    "two-armed bandit",
+    "finite memory",
+    "Cover-Hellman",
+    "Robbins problem",
+    "cs.IT",
+    "math.ST",
+    "cs.LG",
+    "math.PR",
+    "MSC 62L05",
+    "MSC 94A15",
+    "MSC 60J10",
+    "MSC 68Q45"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.5281/zenodo.25601139",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "https://github.com/patators-commits/cover-hellman-deterministic-bandit",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    },
+    {
+      "identifier": "10.5281/zenodo.25430047",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-22-000071&version=1",
+      "relation": "isSupplementedBy",
+      "scheme": "url"
+    }
+  ]
+}
